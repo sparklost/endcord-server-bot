@@ -13,7 +13,7 @@ import stats
 
 # extra deps: psycopg[binary,pool]
 EXT_NAME = "Endcord Server Bot"
-EXT_VERSION = "0.2.3"
+EXT_VERSION = "0.2.4"
 EXT_ENDCORD_VERSION = "1.6.0"
 EXT_DESCRIPTION = "Custom discord bot for official Endcord server"
 EXT_SOURCE = "https://github.com/sparklost/endcord-server-bot"
@@ -207,7 +207,7 @@ class Extension:
             else:
                 self.cooldown[user_id] = int(time.time())
 
-            if user_id != self.admin_id:
+            if mention["id"] != self.admin_id:
                 self.mooncakes_db.increment(mention["id"])
             name = mention.get("global_name")
             if not name:
@@ -357,6 +357,8 @@ class Extension:
                     users.insert(0, (self.admin_id, "infinite"))
                     members_ids = []
                     for user in users:
+                        if user[0] == self.admin_id:
+                            continue
                         members_ids.append(user[0])
                     self.app.gateway.request_members(self.guild_id, members_ids, force_query=True)
                     members = []
